@@ -111,34 +111,7 @@
             font-size: 13px;
             color: #64748b;
             font-weight: 500;
-            margin-bottom: 18px;
-        }
-        .redirect-box {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: #f0f9ff;
-            border: 1px solid #bae6fd;
-            color: #0369a1;
-            font-size: 12.5px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            width: 100%;
-        }
-        .spinner {
-            width: 14px;
-            height: 14px;
-            border: 2px solid #bae6fd;
-            border-top-color: #0088cc;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            flex-shrink: 0;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+            margin-bottom: 22px;
         }
         .cta-btn {
             width: 100%;
@@ -223,12 +196,7 @@
         <h1 class="brand-name">XBT (Xpert Bug Trader)</h1>
         <p class="brand-sub">Official Trading &amp; Bug Session Hub</p>
 
-        <div class="redirect-box" id="redirect-box">
-            <span class="spinner"></span>
-            <span id="redirect-text">Opening Telegram automatically in <strong>3s</strong>...</span>
-        </div>
-
-        <a id="join-btn" class="cta-btn" href="https://t.me/+IylOjB7zxow3NjY1">
+        <a id="join-btn" class="cta-btn" href="https://t.me/+66Bbcnd3YA8zOTE1">
             <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
             <span>Join Telegram Channel</span>
         </a>
@@ -260,44 +228,15 @@
 
     <script>
         (function () {
-            const CHANNEL_URL = 'https://t.me/+66Bbcnd3YA8zOTE1';
             const btn = document.getElementById('join-btn');
-            const redirectText = document.getElementById('redirect-text');
             let fired = false;
-            let redirected = false;
-            let secondsLeft = 3;
 
-            function fireSubscribe() {
+            btn.addEventListener('click', function () {
                 if (!fired && typeof window.fbq === 'function') {
                     fired = true;
                     window.fbq('track', 'Subscribe');
                 }
-            }
-
-            // Manual instant click
-            btn.addEventListener('click', function () {
-                redirected = true;
-                clearInterval(timer);
-                fireSubscribe();
             });
-
-            // 3-second auto-redirect countdown
-            const timer = setInterval(function () {
-                if (redirected) {
-                    clearInterval(timer);
-                    return;
-                }
-                secondsLeft -= 1;
-                if (secondsLeft > 0) {
-                    redirectText.innerHTML = 'Opening Telegram automatically in <strong>' + secondsLeft + 's</strong>...';
-                } else {
-                    clearInterval(timer);
-                    redirected = true;
-                    redirectText.innerHTML = 'Opening Telegram now...';
-                    fireSubscribe();
-                    window.location.href = CHANNEL_URL;
-                }
-            }, 1000);
         })();
     </script>
 
